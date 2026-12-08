@@ -1,0 +1,6 @@
+{
+  "name": "ORDERMIND — Manufacturing Order Impact & Recovery Intelligence",
+  "description": "AI-Assisted Manufacturing Order Impact & Recovery Intelligence Platform for managing orders, suppliers, material batches, procurement dependencies, financial analytics, and disruption recovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

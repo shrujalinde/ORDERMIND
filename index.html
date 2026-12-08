@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORDERMIND — Manufacturing Order Impact & Recovery Intelligence</title>
+    <meta name="description" content="AI-Assisted Manufacturing Order Impact & Recovery Intelligence Platform for managing orders, suppliers, material batches, procurement dependencies, financial analytics, and disruption recovery." />
+    <meta property="og:title" content="ORDERMIND — Manufacturing Order Impact & Recovery Intelligence" />
+    <meta property="og:description" content="AI-Assisted Manufacturing Order Impact & Recovery Intelligence Platform for managing orders, suppliers, material batches, procurement dependencies, financial analytics, and disruption recovery." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('ordermind_theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var mode = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+          var root = document.documentElement;
+          if (mode === 'dark') {
+            root.classList.add('dark');
+            root.setAttribute('data-theme', 'dark');
+            root.style.colorScheme = 'dark';
+            root.style.backgroundColor = '#0B1220';
+          } else {
+            root.classList.remove('dark');
+            root.setAttribute('data-theme', 'light');
+            root.style.colorScheme = 'light';
+            root.style.backgroundColor = '#F5F7FA';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-teal-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

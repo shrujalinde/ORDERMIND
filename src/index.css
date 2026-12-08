@@ -1,0 +1,269 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* ORDERMIND Light Theme Colour System */
+    --om-bg-main: #F5F7FA;
+    --om-bg-content: #FFFFFF;
+    --om-bg-sidebar: #FFFFFF;
+    --om-bg-card: #FFFFFF;
+    --om-bg-subtle: #F8FAFC;
+    --om-bg-input: #FFFFFF;
+    --om-text-primary: #172B4D;
+    --om-text-secondary: #64748B;
+    --om-text-muted: #64748B;
+    --om-accent-primary: #0F766E;
+    --om-accent-secondary: #2563EB;
+    --om-border: #E2E8F0;
+    --om-border-strong: #CBD5E1;
+    --om-success: #15803D;
+    --om-warning: #D97706;
+    --om-critical: #DC2626;
+    --om-chart-grid: #E2E8F0;
+    --om-chart-axis: #475569;
+    --om-chart-tooltip-bg: #FFFFFF;
+    --om-chart-tooltip-border: #CBD5E1;
+    --om-chart-tooltip-text: #172B4D;
+  }
+
+  .dark {
+    /* ORDERMIND Dark Theme Colour System */
+    --om-bg-main: #0B1220;
+    --om-bg-content: #111827;
+    --om-bg-sidebar: #101827;
+    --om-bg-card: #172235;
+    --om-bg-subtle: #111827;
+    --om-bg-input: #101827;
+    --om-text-primary: #F1F5F9;
+    --om-text-secondary: #A7B4C7;
+    --om-text-muted: #94A3B8;
+    --om-accent-primary: #2DD4BF;
+    --om-accent-secondary: #60A5FA;
+    --om-border: #293548;
+    --om-border-strong: #334155;
+    --om-success: #4ADE80;
+    --om-warning: #FBBF24;
+    --om-critical: #F87171;
+    --om-chart-grid: #293548;
+    --om-chart-axis: #A7B4C7;
+    --om-chart-tooltip-bg: #172235;
+    --om-chart-tooltip-border: #293548;
+    --om-chart-tooltip-text: #F1F5F9;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--om-text-primary);
+    background-color: var(--om-bg-main);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    color: var(--om-text-primary);
+  }
+
+  /* Ensure form inputs, selects, and textareas use theme variables and never render accidental white boxes in dark mode */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    background-color: var(--om-bg-input);
+    color: var(--om-text-primary);
+    border-color: var(--om-border);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--om-text-secondary);
+    opacity: 0.75;
+  }
+
+  select option {
+    background-color: var(--om-bg-card);
+    color: var(--om-text-primary);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Centralized theme-variable surface and typography adapters across all views */
+.om-canvas {
+  background-color: var(--om-bg-main);
+  color: var(--om-text-primary);
+}
+
+.om-sidebar {
+  background-color: var(--om-bg-sidebar);
+  border-color: var(--om-border);
+}
+
+.om-card {
+  background-color: var(--om-bg-card);
+  border-color: var(--om-border);
+  color: var(--om-text-primary);
+}
+
+/* Consistent dark-mode surface & border adaptation for standard Tailwind card/table/modal primitives */
+.dark .bg-white {
+  background-color: var(--om-bg-card);
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/50,
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/80 {
+  background-color: var(--om-bg-content);
+}
+
+.dark .bg-slate-100 {
+  background-color: #1E293B;
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/80:hover,
+.dark .hover\:bg-slate-100:hover {
+  background-color: #1E293B;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: var(--om-text-primary);
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: var(--om-text-secondary);
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300 {
+  border-color: var(--om-border);
+}
+
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--om-border);
+}
+
+/* Semantic status alerts in dark mode */
+.dark .bg-red-50,
+.dark .bg-red-50\/30,
+.dark .bg-red-50\/40,
+.dark .bg-red-50\/50,
+.dark .bg-red-50\/70 {
+  background-color: rgba(248, 113, 113, 0.12);
+}
+
+.dark .border-red-200,
+.dark .border-red-300 {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.dark .text-red-900,
+.dark .text-red-800,
+.dark .text-red-700,
+.dark .text-red-600 {
+  color: var(--om-critical);
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-50\/40,
+.dark .bg-amber-50\/60,
+.dark .bg-amber-50\/70 {
+  background-color: rgba(251, 191, 36, 0.12);
+}
+
+.dark .border-amber-200,
+.dark .border-amber-300 {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.dark .text-amber-900,
+.dark .text-amber-800,
+.dark .text-amber-700,
+.dark .text-amber-600 {
+  color: var(--om-warning);
+}
+
+.dark .bg-teal-50,
+.dark .bg-teal-50\/20,
+.dark .bg-teal-50\/30,
+.dark .bg-teal-50\/40,
+.dark .bg-teal-50\/50,
+.dark .bg-teal-50\/60 {
+  background-color: rgba(45, 212, 191, 0.12);
+}
+
+.dark .border-teal-200,
+.dark .border-teal-300 {
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+.dark .text-teal-900,
+.dark .text-teal-800,
+.dark .text-teal-700,
+.dark .text-teal-600 {
+  color: var(--om-accent-primary);
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(74, 222, 128, 0.12);
+}
+
+.dark .border-emerald-200,
+.dark .border-emerald-300 {
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+.dark .text-emerald-800,
+.dark .text-emerald-700 {
+  color: var(--om-success);
+}
+
+/* React Flow controls in dark mode */
+.dark .react-flow__controls {
+  background-color: var(--om-bg-card);
+  border-color: var(--om-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.dark .react-flow__controls-button {
+  background-color: var(--om-bg-card);
+  border-bottom-color: var(--om-border);
+  fill: var(--om-text-primary);
+  color: var(--om-text-primary);
+}
+
+.dark .react-flow__controls-button:hover {
+  background-color: #1E293B;
+}
+
+.dark .react-flow__edge-textbg {
+  fill: #172235;
+}
+
+.dark .react-flow__edge-text {
+  fill: #F1F5F9 !important;
+}
