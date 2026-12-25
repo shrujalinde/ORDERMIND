@@ -59,6 +59,7 @@ import {
 export const apiRouter = Router();
 
 const authRateLimiter = createRateLimiter({ windowMs: 60_000, maxRequests: 60 });
+const apiRateLimiter = createRateLimiter({ windowMs: 60_000, maxRequests: 120 });
 const aiRateLimiter = createRateLimiter({ windowMs: 60_000, maxRequests: 30 });
 const allocationIdempotencyCache = new Map<string, { createdAt: number; payload: any }>();
 
@@ -77,6 +78,9 @@ apiRouter.post('/auth/demo-session', authRateLimiter, async (_req, res) => {
     return res.status(500).json({ error: 'Failed to create demo session.' });
   }
 });
+
+// Apply shared limiter to authenticated API surface to protect auth + downstream handlers
+apiRouter.use(apiRateLimiter);
 
 // Require server-verified authentication & organization resolution for all routes below
 apiRouter.use(requireAuth);
