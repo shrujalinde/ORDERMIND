@@ -83,7 +83,8 @@ apiRouter.post('/auth/demo-session', authRateLimiter, async (_req, res) => {
 apiRouter.use(apiRateLimiter);
 
 // Require server-verified authentication & organization resolution for all routes below
-apiRouter.use(requireAuth);
+// Explicitly rate-limit auth checks to protect authorization middleware from abuse
+apiRouter.use(authRateLimiter, requireAuth);
 
 apiRouter.get('/auth/session', (req: AuthenticatedRequest, res) => {
   return res.json({
